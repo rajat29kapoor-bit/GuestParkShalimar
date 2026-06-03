@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 
 // ─── PASTE YOUR FIREBASE CONFIG HERE ─────────────────────────────────────────
-const FIREBASE_CONFIG = {
+const firebaseConfig = {
   apiKey: "AIzaSyBJHRcht97SKGbLBQmvUm8NBd-Ho0G56KA",
   authDomain: "guest-parking---gallant.firebaseapp.com",
   databaseURL: "https://guest-parking---gallant-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -324,7 +324,7 @@ export default function ParkingApp() {
       loadScript("https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"),
     ]).then(() => {
       try {
-        const app = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(FIREBASE_CONFIG);
+        const app = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(firebaseConfig);
         const spacesRef = window.firebase.database().ref("parking/spaces");
         setDbRef(spacesRef);
         spacesRef.once("value", snap => { if (!snap.exists()) spacesRef.set(initialSpaces); });
